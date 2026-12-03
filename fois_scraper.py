@@ -6,12 +6,15 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.chrome.options import Options
 
 
 FOIS_URL = "https://fois.indianrail.gov.in/FOISWebPortal/FWP_CnmtInit"
 
 
 def _find_result_table(driver):
+    options = Options()
+    options.add_argument("--headless=new")
     """Find the FOIS result table in the main document or a first-level iframe."""
     driver.switch_to.default_content()
 
@@ -34,10 +37,12 @@ def _find_result_table(driver):
 
 
 def scrape_fois(fnr: str) -> dict | None:
+    options = Options()
+    options.add_argument("--headless=new")
     if not (fnr.isdigit() and len(fnr) == 11):
         raise ValueError("FNR must contain exactly 11 digits.")
 
-    options = webdriver.ChromeOptions()
+    #options = webdriver.ChromeOptions()
     # Keep browser visible: complete any CAPTCHA manually if FOIS asks for it.
     driver = webdriver.Chrome(options=options)
 
